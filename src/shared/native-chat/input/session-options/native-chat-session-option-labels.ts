@@ -200,7 +200,8 @@ export function nativeChatOptionsPillTitle(
 /** Join displayable option values after the model, e.g. High · Fast. */
 export function nativeChatOptionValuesLabel(
   descriptors: readonly SessionOptionDescriptor[],
-  say: NativeChatSessionOptionSay
+  say: NativeChatSessionOptionSay,
+  separator = ' · '
 ): string {
   const labels: string[] = []
   for (const descriptor of descriptors) {
@@ -220,5 +221,5 @@ export function nativeChatOptionValuesLabel(
       )
     }
   }
-  return labels.join(' · ')
+  return labels.join(separator)
 }
