@@ -239,3 +239,18 @@ it('applies nothing live when the composer refuses a running-agent pick', async 
   await act(async () => fireEvent.click(screen.getByRole('option', { name: /Opus 5\.5/ })))
   expect(onSet).not.toHaveBeenCalled()
 })
+
+it('draws the selected rail agent as a tinted 30px square apart from the list, as every tab', () => {
+  render(<Harness onSwitch={vi.fn()} onSet={vi.fn()} />)
+  const selected = screen.getByRole('tab', { name: 'Claude' })
+  const other = screen.getByRole('tab', { name: 'Codex' })
+  for (const tab of [selected, other]) {
+    // 30x30 with an 8px radius, centered in the 40px rail column.
+    expect(tab.classList).toContain('size-[30px]')
+    expect(tab.classList).toContain('rounded-md')
+    expect(tab.classList).toContain('mx-auto')
+  }
+  expect(selected.classList).toContain('bg-foreground/8')
+  expect(selected.className).not.toMatch(/w-full|rounded-r-none|rounded-l/)
+  expect(selected.closest('[role="tablist"]')?.parentElement?.classList).toContain('w-10')
+})

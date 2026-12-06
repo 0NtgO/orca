@@ -181,7 +181,7 @@ export function AgentPickerAgentRail({
         className="flex min-h-0 flex-1 px-2 pb-1.5"
         style={listPx ? { height: `calc(${listPx}px + 0.375rem)`, flex: 'none' } : undefined}
       >
-        <div className="relative w-12 shrink-0">
+        <div className="relative w-10 shrink-0">
           <AgentPickerAgentList {...rail} />
         </div>
         <div
@@ -342,11 +342,11 @@ function AgentPickerRailTab({
           onMouseDown={(event) => event.preventDefault()}
           onClick={onClick}
           className={cn(
-            'relative flex h-[30px] shrink-0 items-center justify-start pl-2 outline-none transition-[color,background-color,opacity] focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset',
-            // Left-aligned with the search icon above; selected tab bridges flush into the right pane.
+            'relative mx-auto grid size-[30px] shrink-0 place-items-center rounded-md outline-none transition-[color,background-color,opacity] focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset',
+            // A square tab; the selected one is only tinted and stays apart from the list.
             selected
-              ? 'w-full rounded-l-md rounded-r-none bg-muted/55 text-foreground'
-              : 'w-[42px] rounded-md text-muted-foreground hover:bg-foreground/5 hover:text-foreground',
+              ? 'bg-foreground/8 text-foreground'
+              : 'text-muted-foreground hover:bg-foreground/4 hover:text-foreground',
             missing && (selected ? 'opacity-60' : 'opacity-40 hover:opacity-70'),
             dimmed && 'opacity-25 hover:opacity-[.78]'
           )}
