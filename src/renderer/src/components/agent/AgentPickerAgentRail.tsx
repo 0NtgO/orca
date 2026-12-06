@@ -68,8 +68,7 @@ const focusAfterRail = (rail: Element) => {
 const RAIL_ROW_HEIGHT = 30
 const RAIL_PADDING = 8
 const RAIL_DIVIDER_HEIGHT = 9
-const LIST_CAP_PX = 272
-const LIST_CAP_HEIGHT = `${LIST_CAP_PX / 16}rem`
+const LIST_CAP_HEIGHT = '17rem'
 export const AGENT_PICKER_FOOTER_ROW_HEIGHT = 41
 
 /**
@@ -77,32 +76,24 @@ export const AGENT_PICKER_FOOTER_ROW_HEIGHT = 41
  * the whole rail, or the list cap if taller, plus room for the rows under it.
  */
 export function agentPickerBodyHeight(agents: number, blankTerminal: boolean, footerPx: number) {
-  const rail = agentPickerRailHeight(agents, blankTerminal)
-  return `calc(max(${LIST_CAP_HEIGHT}, ${rail}px) + ${footerPx}px)`
-}
-
-function agentPickerRailHeight(agents: number, blankTerminal: boolean) {
-  return (
+  const rail =
     (agents + (blankTerminal ? 1 : 0)) * RAIL_ROW_HEIGHT +
     RAIL_PADDING +
     (blankTerminal ? RAIL_DIVIDER_HEIGHT : 0)
-  )
+  return `calc(max(${LIST_CAP_HEIGHT}, ${rail}px) + ${footerPx}px)`
 }
 
 // The model group's top padding (CommandGroup p-1) above its first row.
 const MODEL_LIST_INSET_PX = 4
 
-/** A list height that ends on a whole model row, at least the list cap and the whole rail. */
-export function agentPickerWholeRowListHeight(
-  agents: number,
-  blankTerminal: boolean,
-  rowPx: number
-) {
-  const rows = Math.max(
-    Math.floor(LIST_CAP_PX / rowPx),
-    Math.ceil(agentPickerRailHeight(agents, blankTerminal) / rowPx)
+// The approved in-chat switcher mock's list area; a longer rail scrolls instead of growing the box.
+const COMPACT_LIST_MAX_PX = 213
+
+/** A list height that ends on a whole model row and stays within the mock's list area. */
+export function agentPickerWholeRowListHeight(rowPx: number) {
+  return (
+    MODEL_LIST_INSET_PX + Math.floor((COMPACT_LIST_MAX_PX - MODEL_LIST_INSET_PX) / rowPx) * rowPx
   )
-  return MODEL_LIST_INSET_PX + rows * rowPx
 }
 
 const focusOnMount = (node: HTMLElement | null) => node?.focus({ preventScroll: true })

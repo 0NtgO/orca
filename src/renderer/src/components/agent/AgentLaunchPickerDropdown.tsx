@@ -178,9 +178,7 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
         paneRef={railPane.paneRef}
         searchRef={terminalPane && blankTerminal ? undefined : railPane.searchRef}
         searching={searching}
-        listPx={
-          props.rowPx && agentPickerWholeRowListHeight(entries.length, !!blankTerminal, props.rowPx)
-        }
+        listPx={props.rowPx && agentPickerWholeRowListHeight(props.rowPx)}
       />
       {terminalPane && blankTerminal ? (
         railPane.frame(
