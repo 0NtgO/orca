@@ -254,11 +254,3 @@ it('draws the selected rail agent as a tinted 30px square apart from the list, a
   expect(selected.className).not.toMatch(/w-full|rounded-r-none|rounded-l/)
   expect(selected.closest('[role="tablist"]')?.parentElement?.classList).toContain('w-10')
 })
-
-it('labels the switching pill with the agent icon and the model only, with no agent name or dots', () => {
-  render(<Harness onSwitch={vi.fn()} onSet={vi.fn()} />)
-  const pill = screen.getByRole('button', { name: /^Model/ })
-  const label = pill.querySelector('[data-composer-label]')
-  expect(label?.querySelector('[data-agent-icon="claude"]')).not.toBeNull()
-  expect(label?.textContent).toBe('Sonnet 5.5')
-})

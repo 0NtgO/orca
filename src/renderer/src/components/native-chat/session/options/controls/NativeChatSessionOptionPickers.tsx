@@ -151,8 +151,7 @@ function SessionOptionPopover(props: {
     harnessSwitch?.targetModelLabel ??
     targetSelection?.options?.model ??
     (pendingSwitch ? (pendingSwitch.model ?? shownAgentLabel ?? liveModelLabel) : liveModelLabel)
-  // With switching on, the button reads "<icon> Opus 5.5 Med": the icon names the agent, no dots.
-  const liveOptionsLabel = nativeChatOptionValuesLabel(options, say, harnessSwitch ? ' ' : ' · ')
+  const liveOptionsLabel = nativeChatOptionValuesLabel(options, say)
   const optionsLabel = harnessSwitchOptionsLabel(pendingSwitch, liveOptionsLabel, say)
   const baseTooltipLabel = pendingSwitch
     ? [modelLabel, shownAgentLabel !== modelLabel ? shownAgentLabel : null, optionsLabel || null]
@@ -221,6 +220,7 @@ function SessionOptionPopover(props: {
       ) : null}
       <NativeChatSessionOptionPickerTrigger
         agentIcon={shownAgent}
+        agentLabel={shownAgentLabel}
         modelLabel={modelLabel}
         optionsLabel={optionsLabel}
         tooltipLabel={baseTooltipLabel}
